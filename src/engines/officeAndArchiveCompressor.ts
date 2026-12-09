@@ -15,13 +15,13 @@ export async function compressOfficeFile(
   settings: CompressionSettings,
   onProgress?: (note: string) => void
 ): Promise<GeneralCompressionResult> {
-  onProgress?.('Membuka arsip dokumen Office...');
+  onProgress?.('Extracting Office document archive...');
   const buffer = new Uint8Array(await file.arrayBuffer());
   let entries: fflate.Zippable;
   try {
     entries = fflate.unzipSync(buffer);
   } catch {
-    throw new Error('Dokumen Office tidak valid atau terenkripsi');
+    throw new Error('Invalid or encrypted Office document');
   }
 
   const outEntries: Record<string, Uint8Array> = {};
@@ -34,7 +34,7 @@ export async function compressOfficeFile(
 
     const isMedia = /^(word|xl|ppt)\/media\/.+\.(png|jpe?g|webp|bmp)$/i.test(entryPath);
     if (settings.officeOptimizeMedia && isMedia && data.length > 4096) {
-      onProgress?.(`Mengoptimasi media internal (${optimizedMediaCount + 1})...`);
+      onProgress?.(`Optimizing embedded media (${optimizedMediaCount + 1})...`);
       const ext = getExtension(entryPath);
       const mime = ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
       const mediaBlob = new Blob([new Uint8Array(data)], { type: mime });
@@ -57,7 +57,7 @@ export async function compressOfficeFile(
     outEntries[entryPath] = data;
   }
 
-  onProgress?.('Mengemas ulang dokumen (DEFLATE Level 9)...');
+  onProgress?.('Repacking document (DEFLATE Level 9)...');
   const zipped = fflate.zipSync(outEntries, { level: 9 });
   const outBlob = new Blob([new Uint8Array(zipped)], {
     type: file.type || 'application/octet-stream',
@@ -68,7 +68,7 @@ export async function compressOfficeFile(
       blob: file,
       outputName: file.name,
       keptOriginal: true,
-      methodSummary: 'Dokumen Office sudah optimal',
+      methodSummary: 'Office document already optimal',
     };
   }
 
@@ -78,8 +78,8 @@ export async function compressOfficeFile(
     keptOriginal: false,
     methodSummary:
       optimizedMediaCount > 0
-        ? `DEFLATE Level 9 · ${optimizedMediaCount} media internal dioptimasi`
-        : 'Kompresi ulang arsip Office (DEFLATE Level 9)',
+        ? `DEFLATE Level 9 · ${optimizedMediaCount} embedded media optimized`
+        : 'Office archive recompressed (DEFLATE Level 9)',
   };
 }
 
@@ -115,7 +115,7 @@ export async function compressTextOrOtherFile(
   const ext = getExtension(file.name);
 
   if (['json', 'xml', 'html', 'htm', 'css'].includes(ext) && !settings.packOtherToZip) {
-    onProgress?.(`Meminimalkan struktur ${ext.toUpperCase()}...`);
+    onProgress?.(`Minifying ${ext.toUpperCase()} structure...`);
     const rawText = await file.text();
     const minified = minifyTextContent(rawText, ext);
     if (minified !== null) {
@@ -125,7 +125,7 @@ export async function compressTextOrOtherFile(
           blob: outBlob,
           outputName: file.name,
           keptOriginal: false,
-          methodSummary: `Minifikasi ${ext.toUpperCase()} tanpa mengubah data`,
+          methodSummary: `Minified ${ext.toUpperCase()} losslessly`,
         };
       }
     }
@@ -138,11 +138,11 @@ export async function compressTextOrOtherFile(
       blob: file,
       outputName: file.name,
       keptOriginal: true,
-      methodSummary: 'File sudah berupa arsip terkompresi',
+      methodSummary: 'File is already a compressed archive',
     };
   }
 
-  onProgress?.('Mengompresi file ke arsip ZIP (Level 9)...');
+  onProgress?.('Compressing file to ZIP archive (Level 9)...');
   const bytes = new Uint8Array(await file.arrayBuffer());
   const zipped = fflate.zipSync({ [file.name]: bytes }, { level: 9 });
   const zipBlob = new Blob([new Uint8Array(zipped)], { type: 'application/zip' });
@@ -152,7 +152,7 @@ export async function compressTextOrOtherFile(
       blob: file,
       outputName: file.name,
       keptOriginal: true,
-      methodSummary: 'Format sudah terkompresi maksimal',
+      methodSummary: 'Format already at maximum compression',
     };
   }
 
@@ -160,7 +160,7 @@ export async function compressTextOrOtherFile(
     blob: zipBlob,
     outputName: `${file.name}.zip`,
     keptOriginal: false,
-    methodSummary: 'Arsip ZIP lokal (DEFLATE Level 9)',
+    methodSummary: 'Local ZIP archive (DEFLATE Level 9)',
   };
 }
 

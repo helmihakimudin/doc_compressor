@@ -19,7 +19,7 @@ function canvasToJpegBytes(canvas: HTMLCanvasElement, quality: number): Promise<
     canvas.toBlob(
       async (blob) => {
         if (!blob) {
-          reject(new Error('Gagal mengonversi halaman ke JPEG'));
+          reject(new Error('Failed to encode PDF page to JPEG'));
           return;
         }
         const buf = await blob.arrayBuffer();
@@ -146,7 +146,7 @@ async function compressPdfSmart(
   settings: CompressionSettings,
   onProgress?: (note: string) => void
 ): Promise<PdfCompressionResult> {
-  onProgress?.('Membaca struktur PDF...');
+  onProgress?.('Reading PDF structure...');
   const arrayBuffer = await file.arrayBuffer();
   const pdfDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
   const pageCount = pdfDoc.getPageCount();
@@ -188,7 +188,7 @@ async function compressPdfSmart(
     const decodeParms = obj.dict.get(PDFName.of('DecodeParms'));
 
     if (filter === PDFName.of('DCTDecode')) {
-      onProgress?.(`Mengoptimasi gambar tertanam (${optimizedImages + 1})...`);
+      onProgress?.(`Optimizing embedded image (${optimizedImages + 1})...`);
       const res = await recompressJpegBytes(obj.contents, quality, maxSide);
       if (res && res.bytes.length < obj.contents.length) {
         (obj as unknown as { contents: Uint8Array }).contents = res.bytes;
@@ -203,7 +203,7 @@ async function compressPdfSmart(
       bpc === 8 &&
       (colorSpace === PDFName.of('DeviceRGB') || colorSpace === PDFName.of('DeviceGray'))
     ) {
-      onProgress?.(`Mengoptimasi bitmap PDF (${optimizedImages + 1})...`);
+      onProgress?.(`Optimizing PDF bitmap (${optimizedImages + 1})...`);
       const channels: 1 | 3 = colorSpace === PDFName.of('DeviceGray') ? 1 : 3;
       const res = await recompressFlatePixelsToJpeg(obj.contents, width, height, channels, quality, maxSide);
       if (res && res.bytes.length < obj.contents.length) {
@@ -218,7 +218,7 @@ async function compressPdfSmart(
     }
   }
 
-  onProgress?.('Menyusun ulang stream PDF...');
+  onProgress?.('Rebuilding PDF streams...');
   const savedBytes = await pdfDoc.save({
     useObjectStreams: true,
     addDefaultPage: false,
@@ -231,17 +231,17 @@ async function compressPdfSmart(
     return {
       blob: file,
       keptOriginal: true,
-      methodSummary: 'PDF sudah padat (coba mode Dokumen Scan jika PDF hasil pindaian)',
+      methodSummary: 'PDF already compact (try Scanned Document mode for scanned PDFs)',
       pageCount,
     };
   }
 
-  const parts = ['Teks vektor terjaga', 'Object streams'];
+  const parts = ['Vector text preserved', 'Object streams'];
   if (optimizedImages > 0) {
-    parts.push(`${optimizedImages} gambar dioptimasi`);
+    parts.push(`${optimizedImages} images optimized`);
   }
   if (settings.stripMetadata) {
-    parts.push('metadata dibersihkan');
+    parts.push('metadata stripped');
   }
 
   return {
@@ -257,7 +257,7 @@ async function compressPdfRaster(
   settings: CompressionSettings,
   onProgress?: (note: string) => void
 ): Promise<PdfCompressionResult> {
-  onProgress?.('Memuat dokumen untuk render lokal...');
+  onProgress?.('Loading document for local rendering...');
   const arrayBuffer = await file.arrayBuffer();
   const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) });
   const srcPdf = await loadingTask.promise;
@@ -272,7 +272,7 @@ async function compressPdfRaster(
   const quality = Math.max(0.5, Math.min(0.95, settings.pdfImageQuality / 100));
 
   for (let p = 1; p <= pageCount; p++) {
-    onProgress?.(`Merender halaman ${p} / ${pageCount}...`);
+    onProgress?.(`Rendering page ${p} / ${pageCount}...`);
     const page = await srcPdf.getPage(p);
     const origViewport = page.getViewport({ scale: 1 });
     const renderViewport = page.getViewport({ scale });
@@ -281,7 +281,7 @@ async function compressPdfRaster(
     canvas.width = Math.max(1, Math.round(renderViewport.width));
     canvas.height = Math.max(1, Math.round(renderViewport.height));
     const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('Canvas tidak tersedia untuk render PDF');
+    if (!ctx) throw new Error('Canvas unavailable for PDF rendering');
 
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -302,7 +302,7 @@ async function compressPdfRaster(
 
   await loadingTask.destroy();
 
-  onProgress?.('Menyusun file PDF hasil...');
+  onProgress?.('Building output PDF...');
   const savedBytes = await outPdf.save({ useObjectStreams: true });
   const outBlob = new Blob([new Uint8Array(savedBytes)], { type: 'application/pdf' });
 
@@ -310,7 +310,7 @@ async function compressPdfRaster(
     return {
       blob: file,
       keptOriginal: true,
-      methodSummary: 'Ukuran asli lebih kecil (dipertahankan)',
+      methodSummary: 'Original size already smaller (kept)',
       pageCount,
     };
   }
@@ -318,7 +318,7 @@ async function compressPdfRaster(
   return {
     blob: outBlob,
     keptOriginal: false,
-    methodSummary: `Render halaman ${settings.pdfRasterDpi} DPI · kualitas ${settings.pdfImageQuality}%`,
+    methodSummary: `Page render ${settings.pdfRasterDpi} DPI · ${settings.pdfImageQuality}% quality`,
     pageCount,
   };
 }

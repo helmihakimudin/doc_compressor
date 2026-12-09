@@ -203,10 +203,10 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
             <Upload className="h-5 w-5" aria-hidden="true" />
           </div>
           <h2 className="mt-3.5 text-base font-semibold text-slate-900">
-            Seret & lepaskan file atau folder di sini
+            Drag &amp; drop files or folders here
           </h2>
           <p className="mt-1 max-w-lg text-xs leading-relaxed text-slate-500">
-            Semua file diproses langsung di memori perangkat Anda tanpa dikirim ke internet atau server mana pun.
+            All files are processed strictly in your device memory with zero server uploads or external network calls.
           </p>
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
@@ -216,7 +216,7 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
               className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 cursor-pointer whitespace-nowrap"
             >
               <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-              Pilih File
+              Select Files
             </button>
             <button
               type="button"
@@ -224,12 +224,12 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
               className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 cursor-pointer whitespace-nowrap"
             >
               <FolderUp className="h-3.5 w-3.5" aria-hidden="true" />
-              Pilih Folder
+              Select Folder
             </button>
           </div>
 
           <p className="mt-4 text-[11px] text-slate-400">
-            JPG · PNG · WebP · SVG · PDF · DOCX · XLSX · PPTX · JSON · TXT · CSV · Arsip lainnya
+            JPG · PNG · WebP · SVG · PDF · DOCX · XLSX · PPTX · JSON · TXT · CSV · Other archives
           </p>
         </div>
       </div>
@@ -244,11 +244,11 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
               <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1">
                 {(
                   [
-                    { id: 'all', label: `Semua (${files.length})` },
-                    { id: 'image', label: 'Gambar' },
+                    { id: 'all', label: `All (${files.length})` },
+                    { id: 'image', label: 'Images' },
                     { id: 'pdf', label: 'PDF' },
                     { id: 'office', label: 'Office' },
-                    { id: 'text', label: 'Lainnya' },
+                    { id: 'text', label: 'Other' },
                   ] as { id: FilterTab; label: string }[]
                 ).map((tab) => (
                   <button
@@ -276,8 +276,8 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Cari nama file..."
-                  aria-label="Cari nama file"
+                  placeholder="Search filename..."
+                  aria-label="Search filename"
                   className="w-44 rounded-lg border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none"
                 />
               </div>
@@ -294,12 +294,12 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
                 {isProcessingAll ? (
                   <>
                     <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                    Memproses...
+                    Processing...
                   </>
                 ) : (
                   <>
                     <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                    {pendingCount > 0 ? `Kompres (${pendingCount})` : 'Kompres Ulang Semua'}
+                    {pendingCount > 0 ? `Compress (${pendingCount})` : 'Recompress All'}
                   </>
                 )}
               </button>
@@ -312,7 +312,7 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
                   className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:bg-slate-50 disabled:opacity-50 cursor-pointer whitespace-nowrap"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  Unduh Semua (.zip)
+                  Download All (.zip)
                 </button>
               )}
 
@@ -323,7 +323,7 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50 cursor-pointer whitespace-nowrap"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Bersihkan
+                Clear
               </button>
             </div>
           </div>
@@ -333,18 +333,18 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
             <table className="w-full border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-medium text-slate-500">
-                  <th className="px-4 py-2.5">File & Metode</th>
-                  <th className="px-4 py-2.5 text-right whitespace-nowrap">Ukuran Awal</th>
-                  <th className="px-4 py-2.5 text-right whitespace-nowrap">Ukuran Akhir</th>
-                  <th className="px-4 py-2.5 text-right whitespace-nowrap">Penghematan</th>
-                  <th className="px-4 py-2.5 text-right whitespace-nowrap">Aksi</th>
+                  <th className="px-4 py-2.5">File &amp; Method</th>
+                  <th className="px-4 py-2.5 text-right whitespace-nowrap">Original</th>
+                  <th className="px-4 py-2.5 text-right whitespace-nowrap">Compressed</th>
+                  <th className="px-4 py-2.5 text-right whitespace-nowrap">Savings</th>
+                  <th className="px-4 py-2.5 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filteredFiles.length === 0 ? (
                   <tr>
                     <td colSpan={5} className="px-4 py-8 text-center text-xs text-slate-500">
-                      Tidak ada file yang cocok dengan filter saat ini.
+                      No files match the current filter.
                     </td>
                   </tr>
                 ) : (
@@ -376,7 +376,7 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
                                 {item.pageCount && (
                                   <>
                                     <span aria-hidden="true">·</span>
-                                    <span className="tabular-nums">{item.pageCount} halaman</span>
+                                    <span className="tabular-nums">{item.pageCount} pages</span>
                                   </>
                                 )}
                                 {item.dimensions && (
@@ -423,7 +423,7 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
                           {item.status === 'processing' ? (
                             <span className="inline-flex items-center gap-1 text-blue-700 font-sans text-xs">
                               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                              Memproses
+                              Processing
                             </span>
                           ) : hasResult ? (
                             formatBytes(item.compressedSize!)
@@ -439,14 +439,14 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
                               {formatSavingsPercent(item.originalSize, item.compressedSize!)}
                             </span>
                           ) : item.status === 'kept-original' ? (
-                            <span className="text-slate-500">0% (Asli)</span>
+                            <span className="text-slate-500">0% (Original)</span>
                           ) : item.status === 'error' ? (
                             <span className="inline-flex items-center gap-1 text-red-600 font-sans">
                               <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                              Gagal
+                              Failed
                             </span>
                           ) : (
-                            <span className="text-slate-400">Menunggu</span>
+                            <span className="text-slate-400">Queued</span>
                           )}
                         </td>
 
@@ -456,8 +456,8 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onPreview(item)}
-                                title="Bandingkan kualitas sebelum & sesudah"
-                                aria-label={`Bandingkan ${item.name}`}
+                                title="Compare before & after quality"
+                                aria-label={`Compare ${item.name}`}
                                 className="rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
                               >
                                 <Eye className="h-4 w-4" />
@@ -468,8 +468,8 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
                               type="button"
                               disabled={item.status === 'processing' || isProcessingAll}
                               onClick={() => onCompressOne(item.id)}
-                              title={hasResult ? 'Kompres ulang dengan pengaturan saat ini' : 'Kompres file ini'}
-                              aria-label={`Kompres ${item.name}`}
+                              title={hasResult ? 'Recompress with current settings' : 'Compress this file'}
+                              aria-label={`Compress ${item.name}`}
                               className="rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-40 cursor-pointer"
                             >
                               <RotateCw className="h-4 w-4" />
@@ -479,8 +479,8 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onDownloadOne(item)}
-                                title="Unduh hasil kompresi"
-                                aria-label={`Unduh ${item.compressedName || item.name}`}
+                                title="Download compressed file"
+                                aria-label={`Download ${item.compressedName || item.name}`}
                                 className="rounded-lg p-2 text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 cursor-pointer"
                               >
                                 <Download className="h-4 w-4" />
@@ -491,8 +491,8 @@ export const FileQueueTable: React.FC<FileQueueTableProps> = ({
                               type="button"
                               disabled={item.status === 'processing'}
                               onClick={() => onRemoveOne(item.id)}
-                              title="Hapus dari daftar"
-                              aria-label={`Hapus ${item.name}`}
+                              title="Remove from queue"
+                              aria-label={`Remove ${item.name}`}
                               className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-40 cursor-pointer"
                             >
                               <Trash2 className="h-4 w-4" />

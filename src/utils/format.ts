@@ -43,15 +43,15 @@ export function detectFileCategory(file: File): FileCategory {
 export function getCategoryLabel(category: FileCategory): string {
   switch (category) {
     case 'image':
-      return 'Gambar';
+      return 'Image';
     case 'pdf':
       return 'PDF';
     case 'office':
-      return 'Dokumen Office';
+      return 'Office Document';
     case 'text':
-      return 'Teks & Data';
+      return 'Text & Data';
     case 'other':
-      return 'Arsip / Lainnya';
+      return 'Archive / Other';
   }
 }
 
@@ -102,7 +102,7 @@ export function replaceFileExtension(filename: string, newExt: string): string {
 
 export function formatTimestamp(ts: number): string {
   const d = new Date(ts);
-  return d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) +
+  return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) +
     ' · ' +
-    d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+    d.toLocaleDateString('en-US', { day: '2-digit', month: 'short' });
 }

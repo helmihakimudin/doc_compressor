@@ -15,9 +15,9 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'RingkasLokal — Kompresor File Lokal',
-          short_name: 'RingkasLokal',
-          description: 'Kompresor file gambar, PDF, dan dokumen 100% lokal di perangkat Anda tanpa upload atau koneksi internet.',
+          name: 'HHResize — Local File Compressor',
+          short_name: 'HHResize',
+          description: 'Compress images, PDFs, and documents 100% locally on your device without server uploads or internet.',
           theme_color: '#0F172A',
           background_color: '#F8FAFC',
           display: 'standalone',
@@ -78,11 +78,18 @@ export default defineConfig(() => {
       },
     },
     server: {
+      host: '0.0.0.0',
+      allowedHosts: true as const,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+    },
+    preview: {
+      host: '0.0.0.0',
+      port: 4173,
+      allowedHosts: true as const,
     },
   };
 });

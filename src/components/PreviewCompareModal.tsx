@@ -85,7 +85,7 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
         }
       } catch {
         if (!cancelled) {
-          setPdfPreviews({ loading: false, error: 'Gagal merender pratinjau halaman PDF.' });
+          setPdfPreviews({ loading: false, error: 'Failed to render PDF page preview.' });
         }
       }
     };
@@ -114,19 +114,19 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 px-5 py-3.5">
           <div className="min-w-0">
             <h3 id="compare-modal-title" className="truncate text-sm font-semibold text-slate-900">
-              Perbandingan Kualitas: {item.name}
+              Quality Comparison: {item.name}
             </h3>
             <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <span className="font-mono tabular-nums">Asli: {formatBytes(item.originalSize)}</span>
+              <span className="font-mono tabular-nums">Original: {formatBytes(item.originalSize)}</span>
               <span aria-hidden="true">→</span>
               <span className="font-mono font-medium text-slate-900 tabular-nums">
-                Hasil: {formatBytes(compressedSize)}
+                Compressed: {formatBytes(compressedSize)}
               </span>
               {savedBytes > 0 && (
                 <>
                   <span aria-hidden="true">·</span>
                   <span className="font-mono font-semibold text-emerald-700 tabular-nums">
-                    Hemat {formatBytes(savedBytes)} ({savingsLabel})
+                    Saved {formatBytes(savedBytes)} ({savingsLabel})
                   </span>
                 </>
               )}
@@ -140,7 +140,7 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
                   type="button"
                   disabled={pdfPage <= 1}
                   onClick={() => setPdfPage((p) => Math.max(1, p - 1))}
-                  aria-label="Halaman sebelumnya"
+                  aria-label="Previous page"
                   className="rounded p-1 text-slate-600 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
@@ -152,7 +152,7 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
                   type="button"
                   disabled={pdfPage >= totalPages}
                   onClick={() => setPdfPage((p) => Math.min(totalPages, p + 1))}
-                  aria-label="Halaman berikutnya"
+                  aria-label="Next page"
                   className="rounded p-1 text-slate-600 hover:bg-slate-100 disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -168,12 +168,12 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
               {zoomActual ? (
                 <>
                   <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Pas Layar
+                  Fit Screen
                 </>
               ) : (
                 <>
                   <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Detail 1:1
+                  1:1 Detail
                 </>
               )}
             </button>
@@ -184,13 +184,13 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
               className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-blue-700 cursor-pointer whitespace-nowrap"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              Unduh Hasil
+              Download
             </button>
 
             <button
               type="button"
               onClick={onClose}
-              aria-label="Tutup perbandingan"
+              aria-label="Close comparison"
               className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
             >
               <X className="h-4 w-4" />
@@ -203,7 +203,7 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
           {/* Original Pane */}
           <div className="flex flex-col bg-slate-50">
             <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-2 text-xs">
-              <span className="font-semibold text-slate-700">Sebelum Kompresi (Asli)</span>
+              <span className="font-semibold text-slate-700">Before Compression (Original)</span>
               <span className="font-mono text-slate-500 tabular-nums">
                 {formatBytes(item.originalSize)}
               </span>
@@ -212,7 +212,7 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
               {item.category === 'image' && item.originalUrl && (
                 <img
                   src={item.originalUrl}
-                  alt={`Asli ${item.name}`}
+                  alt={`Original ${item.name}`}
                   referrerPolicy="no-referrer"
                   className={
                     zoomActual
@@ -224,7 +224,7 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
               {item.category === 'pdf' && (
                 <>
                   {pdfPreviews.loading && (
-                    <p className="text-xs text-slate-500">Merender halaman asli...</p>
+                    <p className="text-xs text-slate-500">Rendering original page...</p>
                   )}
                   {pdfPreviews.error && (
                     <p className="text-xs text-red-600">{pdfPreviews.error}</p>
@@ -232,7 +232,7 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
                   {!pdfPreviews.loading && pdfPreviews.orig && (
                     <img
                       src={pdfPreviews.orig}
-                      alt={`Halaman asli ${pdfPage}`}
+                      alt={`Original page ${pdfPage}`}
                       referrerPolicy="no-referrer"
                       className={
                         zoomActual
@@ -249,7 +249,7 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
           {/* Compressed Pane */}
           <div className="flex flex-col bg-slate-50">
             <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-2 text-xs">
-              <span className="font-semibold text-slate-900">Sesudah Kompresi</span>
+              <span className="font-semibold text-slate-900">After Compression</span>
               <span className="font-mono font-medium text-emerald-700 tabular-nums">
                 {formatBytes(compressedSize)}
               </span>
@@ -258,7 +258,7 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
               {item.category === 'image' && item.compressedUrl && (
                 <img
                   src={item.compressedUrl}
-                  alt={`Hasil kompresi ${item.compressedName || item.name}`}
+                  alt={`Compressed ${item.compressedName || item.name}`}
                   referrerPolicy="no-referrer"
                   className={
                     zoomActual
@@ -270,12 +270,12 @@ export const PreviewCompareModal: React.FC<PreviewCompareModalProps> = ({
               {item.category === 'pdf' && (
                 <>
                   {pdfPreviews.loading && (
-                    <p className="text-xs text-slate-500">Merender halaman hasil...</p>
+                    <p className="text-xs text-slate-500">Rendering compressed page...</p>
                   )}
                   {!pdfPreviews.loading && pdfPreviews.comp && (
                     <img
                       src={pdfPreviews.comp}
-                      alt={`Halaman hasil ${pdfPage}`}
+                      alt={`Compressed page ${pdfPage}`}
                       referrerPolicy="no-referrer"
                       className={
                         zoomActual

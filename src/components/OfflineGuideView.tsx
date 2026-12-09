@@ -9,10 +9,10 @@ export const OfflineGuideView: React.FC = () => {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <h2 className="text-lg font-semibold text-slate-900">
-              Pemrosesan 100% Lokal & Siap Tanpa Internet
+              100% Local Processing &amp; Offline Ready
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-              RingkasLokal dirancang khusus untuk dokumen sensitif dan lingkungan dengan jaringan tidak stabil. Seluruh mesin kompresi gambar, PDF, dan dokumen Office dibundel di perangkat Anda tanpa panggilan API eksternal.
+              HHResize is built specifically for confidential files and environments with unreliable connectivity. All image, PDF, and Office compression engines are bundled locally with zero external API calls.
             </p>
           </div>
           <PWAInstallButton />
@@ -25,10 +25,10 @@ export const OfflineGuideView: React.FC = () => {
             </div>
             <div>
               <h3 className="text-sm font-semibold text-slate-900">
-                Nol Upload & Nol Server Eksternal
+                Zero Uploads &amp; Zero External Servers
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                File Anda tidak pernah meninggalkan browser. Semua proses baca, optimasi, dan penyusunan ulang byte berlangsung di RAM lokal perangkat Anda.
+                Your files never leave the browser. Every read, optimization, and byte-level repackaging step executes strictly inside your device RAM.
               </p>
             </div>
           </div>
@@ -42,7 +42,7 @@ export const OfflineGuideView: React.FC = () => {
                 Service Worker Offline Cache
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Setelah dibuka satu kali, seluruh kode aplikasi, worker PDF, dan jenis huruf tersimpan otomatis di cache browser sehingga tetap berjalan meski Wi-Fi atau internet mati total.
+                After opening HHResize once on localhost or HTTPS, all scripts, fonts, and the local PDF worker are cached automatically so it keeps working even without Wi-Fi or internet.
               </p>
             </div>
           </div>
@@ -53,10 +53,10 @@ export const OfflineGuideView: React.FC = () => {
             </div>
             <div>
               <h3 className="text-sm font-semibold text-slate-900">
-                Pembersihan Metadata Rahasia
+                Confidential Metadata Stripping
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Foto dari kamera/ponsel sering menyimpan koordinat GPS dan tipe perangkat (EXIF). PDF juga menyimpan nama penulis. Opsi bawaan menghapus jejak ini secara otomatis.
+                Camera photos often embed GPS coordinates and device models (EXIF), while PDFs store author tags. The default privacy setting strips these automatically.
               </p>
             </div>
           </div>
@@ -67,10 +67,10 @@ export const OfflineGuideView: React.FC = () => {
             </div>
             <div>
               <h3 className="text-sm font-semibold text-slate-900">
-                Cara Memasang di Komputer / Laptop
+                Installing on Desktop / Laptop
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                Klik tombol <strong>Pasang di Perangkat</strong> di kanan atas, atau gunakan ikon instalasi di bilah alamat Chrome / Microsoft Edge untuk membuka RingkasLokal seperti aplikasi desktop mandiri.
+                Click <strong>Install App</strong> in the top bar (on localhost or HTTPS), or use the install icon in the Chrome / Microsoft Edge address bar to launch HHResize as a standalone local app.
               </p>
             </div>
           </div>
@@ -79,25 +79,25 @@ export const OfflineGuideView: React.FC = () => {
 
       <div className="rounded-xl border border-slate-200 bg-white p-6">
         <h3 className="text-sm font-semibold text-slate-900">
-          Cara Kerja Kompresi Tanpa Mengurangi Kualitas
+          How Compression Reduces Size Without Losing Quality
         </h3>
         <div className="mt-4 divide-y divide-slate-100 text-xs leading-relaxed text-slate-600">
           <div className="py-3 first:pt-0">
-            <p className="font-semibold text-slate-900">01. Gambar PNG, JPEG, WebP & SVG</p>
+            <p className="font-semibold text-slate-900">01. PNG, JPEG, WebP &amp; SVG Images</p>
             <p className="mt-1">
-              PNG dioptimalkan dengan kuantisasi palet cerdas (UPNG) sehingga ukuran turun drastis sambil menjaga transparansi dan ketajaman tepi. JPEG dan WebP menggunakan encoding perseptual berkualitas tinggi tanpa pembesaran ukuran palsu.
+              PNG files are optimized using smart palette quantization (UPNG) to dramatically cut file weight while preserving transparency and crisp edges. JPEG and WebP use perceptual encoding and never overwrite a file with a larger output.
             </p>
           </div>
           <div className="py-3">
-            <p className="font-semibold text-slate-900">02. Dokumen PDF (Mode Cerdas vs Dokumen Scan)</p>
+            <p className="font-semibold text-slate-900">02. PDF Documents (Smart vs. Scanned Doc Mode)</p>
             <p className="mt-1">
-              Mode <strong>Cerdas</strong> mempertahankan seluruh teks vektor tetap tajam dan dapat diseleksi, sambil mengompresi gambar tertanam dan mengaktifkan Object Streams. Untuk PDF hasil pemindaian kamera/scanner berukuran sangat besar, gunakan mode <strong>Dokumen Scan</strong> pada 150–200 DPI.
+              <strong>Smart Mode</strong> keeps all vector text razor-sharp and selectable while compressing embedded images and enabling PDF Object Streams. For oversized scanner-generated PDFs, switch to <strong>Scanned Doc</strong> mode at 150–200 DPI.
             </p>
           </div>
           <div className="py-3 last:pb-0">
-            <p className="font-semibold text-slate-900">03. DOCX, XLSX, PPTX & Berkas Lain</p>
+            <p className="font-semibold text-slate-900">03. DOCX, XLSX, PPTX &amp; Other Files</p>
             <p className="mt-1">
-              Dokumen Office dibuka secara lokal, gambar di dalam folder media dokumen dioptimalkan sesuai profil kualitas, lalu dikemas ulang dengan DEFLATE Level 9 agar tetap 100% kompatibel di Word, Excel, PowerPoint, dan LibreOffice.
+              Office documents are unpacked locally, embedded media files are optimized according to your quality profile, and the archive is repacked at DEFLATE Level 9 for full compatibility with Word, Excel, PowerPoint, and LibreOffice.
             </p>
           </div>
         </div>

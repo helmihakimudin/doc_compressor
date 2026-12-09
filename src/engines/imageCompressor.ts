@@ -56,7 +56,7 @@ async function decodeImageToCanvas(
     imgEl = await new Promise<HTMLImageElement>((resolve, reject) => {
       const img = new Image();
       img.onload = () => resolve(img);
-      img.onerror = () => reject(new Error('Gagal membaca data gambar'));
+      img.onerror = () => reject(new Error('Failed to decode image data'));
       img.src = objectUrl!;
     });
     origW = imgEl.naturalWidth || imgEl.width;
@@ -79,7 +79,7 @@ async function decodeImageToCanvas(
   if (!ctx) {
     if (bitmap) bitmap.close();
     if (objectUrl) URL.revokeObjectURL(objectUrl);
-    throw new Error('Canvas 2D tidak tersedia');
+    throw new Error('2D Canvas is unavailable');
   }
 
   ctx.imageSmoothingEnabled = true;
@@ -106,7 +106,7 @@ function canvasToBlob(canvas: HTMLCanvasElement, mimeType: string, quality: numb
     canvas.toBlob(
       (blob) => {
         if (!blob) {
-          reject(new Error('Gagal mengenkode gambar'));
+          reject(new Error('Failed to encode image'));
           return;
         }
         resolve(blob);
@@ -133,14 +133,14 @@ export async function compressImageBuffer(
         blob: outBlob,
         outputName: filename,
         keptOriginal: false,
-        methodSummary: 'Optimasi vektor SVG · metadata dibersihkan',
+        methodSummary: 'SVG vector optimized · metadata stripped',
       };
     }
     return {
       blob: inputBlob,
       outputName: filename,
       keptOriginal: true,
-      methodSummary: 'Sudah optimal (ukuran asli dipertahankan)',
+      methodSummary: 'Already optimal (original size kept)',
     };
   }
 
@@ -180,13 +180,13 @@ export async function compressImageBuffer(
     resultBlob = new Blob([encoded], { type: 'image/png' });
 
     // If lossless or quantized wasn't smaller than lossless cnum=256 when user didn't force 0, try lossless vs original
-    const modeLabel = cnum === 0 ? 'PNG Lossless' : `PNG Kuantisasi ${cnum} warna`;
-    methodSummary = `${modeLabel}${resized ? ` · ${width}×${height}` : ''}${settings.stripMetadata ? ' · tanpa EXIF' : ''}`;
+    const modeLabel = cnum === 0 ? 'PNG Lossless' : `PNG Quantized ${cnum} colors`;
+    methodSummary = `${modeLabel}${resized ? ` · ${width}×${height}` : ''}${settings.stripMetadata ? ' · no EXIF' : ''}`;
   } else {
     const q = Math.max(0.45, Math.min(0.98, settings.imageQuality / 100));
     resultBlob = await canvasToBlob(canvas, targetMime, q);
     const fmtLabel = targetMime === 'image/webp' ? 'WebP' : 'JPEG';
-    methodSummary = `${fmtLabel} kualitas ${settings.imageQuality}%${resized ? ` · ${width}×${height}` : ''}${settings.stripMetadata ? ' · tanpa EXIF' : ''}`;
+    methodSummary = `${fmtLabel} quality ${settings.imageQuality}%${resized ? ` · ${width}×${height}` : ''}${settings.stripMetadata ? ' · no EXIF' : ''}`;
   }
 
   const formatChanged = targetExt !== ext;
@@ -198,7 +198,7 @@ export async function compressImageBuffer(
       blob: inputBlob,
       outputName: filename,
       keptOriginal: true,
-      methodSummary: 'Sudah optimal (ukuran asli dipertahankan)',
+      methodSummary: 'Already optimal (original size kept)',
       dimensions: { width: originalWidth, height: originalHeight },
     };
   }

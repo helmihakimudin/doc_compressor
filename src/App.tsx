@@ -25,8 +25,8 @@ import { usePWAInstall } from './hooks/usePWAInstall';
 
 type ActiveTab = 'compressor' | 'history' | 'guide';
 
-const HISTORY_STORAGE_KEY = 'ringkaslokal_history_v1';
-const HISTORY_PREF_KEY = 'ringkaslokal_save_history_v1';
+const HISTORY_STORAGE_KEY = 'hhresize_history_v1';
+const HISTORY_PREF_KEY = 'hhresize_save_history_v1';
 
 function triggerDownload(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -122,7 +122,7 @@ export default function App() {
       setFiles((prev) =>
         prev.map((f) =>
           f.id === item.id
-            ? { ...f, status: 'processing', progressNote: 'Memulai...', errorMessage: undefined }
+            ? { ...f, status: 'processing', progressNote: 'Starting...', errorMessage: undefined }
             : f
         )
       );
@@ -159,7 +159,7 @@ export default function App() {
 
         recordHistoryEntry(item, result.blob.size, result.methodSummary);
       } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Gagal memproses file';
+        const msg = err instanceof Error ? err.message : 'Failed to process file';
         setFiles((prev) =>
           prev.map((f) =>
             f.id === item.id
@@ -238,7 +238,7 @@ export default function App() {
         blob: f.compressedBlob!,
       }))
     );
-    triggerDownload(zipBlob, `ringkaslokal-${new Date().toISOString().slice(0, 10)}.zip`);
+    triggerDownload(zipBlob, `hhresize-${new Date().toISOString().slice(0, 10)}.zip`);
   }, []);
 
   const handleRemoveOne = useCallback((id: string) => {
@@ -307,11 +307,11 @@ export default function App() {
             onClick={() => setActiveTab('compressor')}
             className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            RingkasLokal
+            HHResize
           </button>
 
           {/* Zone 2: Clean single-line text nav links */}
-          <nav aria-label="Navigasi utama" className="flex items-center gap-6 text-sm font-medium">
+          <nav aria-label="Main navigation" className="flex items-center gap-6 text-sm font-medium">
             <button
               type="button"
               onClick={() => setActiveTab('compressor')}
@@ -321,7 +321,7 @@ export default function App() {
                   : 'border-transparent text-slate-500 hover:text-slate-900'
               }`}
             >
-              Kompresor
+              Compressor
             </button>
             <button
               type="button"
@@ -332,7 +332,7 @@ export default function App() {
                   : 'border-transparent text-slate-500 hover:text-slate-900'
               }`}
             >
-              Catatan Lokal
+              Local Log
             </button>
             <button
               type="button"
@@ -343,7 +343,7 @@ export default function App() {
                   : 'border-transparent text-slate-500 hover:text-slate-900'
               }`}
             >
-              Panduan Offline
+              Offline Guide
             </button>
           </nav>
 
@@ -358,7 +358,7 @@ export default function App() {
                 className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                Tambah File
+                Add Files
               </button>
             )}
           </div>
@@ -371,10 +371,10 @@ export default function App() {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 text-balance">
-              Kompres Gambar, PDF & Dokumen Secara Lokal
+              Compress Images, PDFs &amp; Documents Locally
             </h1>
             <p className="mt-1 text-sm text-slate-600">
-              Pemrosesan murni di perangkat Anda tanpa upload server · Bekerja penuh saat offline
+              Pure on-device processing with zero server uploads · Works completely offline
             </p>
           </div>
         </div>
@@ -383,29 +383,29 @@ export default function App() {
           <div className="space-y-6">
             {/* 4-column session summary strip */}
             <section
-              aria-label="Ringkasan kompresi sesi ini"
+              aria-label="Session compression summary"
               className="grid grid-cols-2 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0"
             >
               <div className="px-5 py-3.5">
-                <p className="text-xs text-slate-500">Total Berkas</p>
+                <p className="text-xs text-slate-500">Total Files</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums">
                   {stats.completedCount} / {stats.totalFiles}
                 </p>
               </div>
               <div className="px-5 py-3.5">
-                <p className="text-xs text-slate-500">Ukuran Awal</p>
+                <p className="text-xs text-slate-500">Original Size</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums">
                   {formatBytes(stats.totalOrig)}
                 </p>
               </div>
               <div className="px-5 py-3.5">
-                <p className="text-xs text-slate-500">Ukuran Akhir</p>
+                <p className="text-xs text-slate-500">Compressed Size</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-slate-900 tabular-nums">
                   {formatBytes(stats.totalComp)}
                 </p>
               </div>
               <div className="px-5 py-3.5">
-                <p className="text-xs text-slate-500">Ruang Dihemat</p>
+                <p className="text-xs text-slate-500">Space Saved</p>
                 <p className="mt-1 font-mono text-lg font-semibold text-emerald-700 tabular-nums">
                   {formatBytes(stats.totalSaved)}{' '}
                   <span className="text-xs font-medium text-emerald-600">
@@ -463,13 +463,13 @@ export default function App() {
 
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-6 py-4 text-xs text-slate-500">
-          <span>RingkasLokal · Seluruh pemrosesan berlangsung 100% di browser lokal Anda</span>
+          <span>HHResize · All processing runs 100% locally in your browser</span>
           <button
             type="button"
             onClick={() => setActiveTab('guide')}
             className="text-slate-600 hover:text-slate-900 hover:underline cursor-pointer"
           >
-            Cara pasang offline
+            Offline setup guide
           </button>
         </div>
       </footer>

@@ -21,7 +21,7 @@ export async function compressQueuedFile(
   const start = performance.now();
 
   if (item.category === 'image') {
-    onProgress?.('Memproses gambar secara lokal...');
+    onProgress?.('Processing image locally...');
     const res = await compressImageBuffer(item.file, item.name, settings);
     return {
       blob: res.blob,
