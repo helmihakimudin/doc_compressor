@@ -1,0 +1,6 @@
+{
+  "name": "RingkasLokal",
+  "description": "Kompresor file gambar, PDF, dan dokumen 100% lokal di perangkat Anda tanpa upload atau koneksi internet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
